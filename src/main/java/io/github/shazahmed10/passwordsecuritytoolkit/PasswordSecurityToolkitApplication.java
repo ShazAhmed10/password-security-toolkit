@@ -1,4 +1,4 @@
-package io.github.shazahmed10.password_security_toolkit;
+package io.github.shazahmed10.passwordsecuritytoolkit;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
