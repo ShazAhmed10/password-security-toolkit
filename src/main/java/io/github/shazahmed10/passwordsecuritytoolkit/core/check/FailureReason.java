@@ -4,14 +4,14 @@ import lombok.Getter;
 
 @Getter
 public enum FailureReason {
-    TOO_SHORT("Password must be at least 12 characters."),
-    MISSING_UPPERCASE("Password must have at least 1 uppercase alphabet."),
-    MISSING_LOWERCASE("Password must have at least 1 lowercase alphabet."),
-    MISSING_DIGIT("Password must have at least 1 numerical digit."),
+    TOO_SHORT("Password must be at least " + PasswordPolicy.MINIMUM_LENGTH + " characters."),
+    MISSING_UPPERCASE("Password must have at least 1 uppercase letter."),
+    MISSING_LOWERCASE("Password must have at least 1 lowercase letter."),
+    MISSING_DIGIT("Password must have at least 1 digit."),
     MISSING_SPECIAL_CHARACTER("Password must have at least 1 special character."),
-    COMMON_PASSWORD("Password is a most commonly used password."),
-    BREACHED("Password is breached on various platforms"),
-    BREACH_CHECK_UNAVAILABLE("Password breach check is not available.");
+    COMMON_PASSWORD("This is one of the most commonly used passwords."),
+    BREACHED("This password has appeared in known data breaches."),
+    BREACH_CHECK_UNAVAILABLE("Could not check breach databases (service unreachable). Treating as unsafe; try again later.");
 
     private final String message;
 

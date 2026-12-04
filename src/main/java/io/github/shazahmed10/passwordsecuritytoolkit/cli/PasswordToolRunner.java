@@ -40,12 +40,12 @@ public class PasswordToolRunner implements CommandLineRunner {
         }
         else{
             System.err.println("No terminal detected: input will be visible!");
-            System.out.println("Enter Password: ");
+            System.out.print("Enter Password: ");
             password = readPasswordFromStdin();
         }
 
         if(password == null || password.length == 0){
-            System.out.println("No password entered.");
+            System.err.println("No password entered!");
             return;
         }
 
@@ -79,7 +79,7 @@ public class PasswordToolRunner implements CommandLineRunner {
         int c;
 
         int index = 0;
-        while(index <= passwordBuffer.length && (c = reader.read()) != -1){
+        while(index < passwordBuffer.length && (c = reader.read()) != -1){
             if(c == '\n'){
                 break;
             }

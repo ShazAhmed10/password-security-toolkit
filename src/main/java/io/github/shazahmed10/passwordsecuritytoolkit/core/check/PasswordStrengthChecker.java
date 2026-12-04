@@ -7,11 +7,14 @@ import java.util.Set;
 
 @Component
 public class PasswordStrengthChecker {
-    private final int MINIMUM_LENGTH = 12;
 
-    public void checkStrength(char[] password, EnumSet<FailureReason> failureReasons){
-        if(password.length < MINIMUM_LENGTH){
+    public Set<FailureReason> checkStrength(char[] password){
+        Set<FailureReason> failureReasons = EnumSet.noneOf(FailureReason.class);
+
+        if(password.length < PasswordPolicy.MINIMUM_LENGTH){
             failureReasons.add(FailureReason.TOO_SHORT);
         }
+
+        return failureReasons;
     }
 }

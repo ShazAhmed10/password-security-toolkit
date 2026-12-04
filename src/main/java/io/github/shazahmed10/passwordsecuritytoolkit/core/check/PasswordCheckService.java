@@ -3,6 +3,7 @@ package io.github.shazahmed10.passwordsecuritytoolkit.core.check;
 import org.springframework.stereotype.Service;
 
 import java.util.EnumSet;
+import java.util.Set;
 
 @Service
 public class PasswordCheckService {
@@ -13,9 +14,10 @@ public class PasswordCheckService {
     }
 
     public PasswordCheckResult checkPassword(char[] password){
-        EnumSet<FailureReason> failureReasons = EnumSet.noneOf(FailureReason.class);
+        Set<FailureReason> failureReasons = EnumSet.noneOf(FailureReason.class);
 
-        passwordStrengthChecker.checkStrength(password, failureReasons);
+        Set<FailureReason> strengthCheckFailureReasons = passwordStrengthChecker.checkStrength(password);
+        failureReasons.addAll(strengthCheckFailureReasons);
 
         return PasswordCheckResult.builder()
                 .failureReasons(failureReasons)
